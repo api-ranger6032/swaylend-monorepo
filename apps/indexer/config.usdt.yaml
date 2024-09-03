@@ -1,0 +1,26 @@
+name: Fuel Greeter Indexer
+networks:
+  - id: 0
+    start_block: 9420000
+    contracts:
+      - name: Market
+        address: 0xa6ea42b91f28e4937457dd2b74285b81343d517196d0a86e5e91d7247cffe4e0
+        abi_file_path: ../../contracts/market/out/release/market-abi.json
+        handler: ./src/EventHandlers.ts
+        events:
+          - name: CollateralAssetAdded
+          - name: CollateralAssetUpdated
+          - name: CollateralAssetPaused
+          - name: CollateralAssetResumed
+          - name: UserBasicEvent
+          - name: MarketBasicEvent
+          - name: UserSupplyCollateralEvent
+          - name: UserWithdrawCollateralEvent
+          - name: UserSupplyBaseEvent
+          - name: UserWithdrawBaseEvent
+          - name: AbsorbCollateralEvent
+          - name: UserLiquidatedEvent
+          - name: BuyCollateralEvent
+          - name: ReservesWithdrawnEvent
+          - name: PauseConfigurationEvent
+          - name: MarketConfigurationEvent
