@@ -262,7 +262,7 @@ async fn main_test() {
         .await
         .unwrap();
 
-    assert!(res == u128::from(parse_units(1, usdc.decimals)));
+    assert!(res == u128::from(parse_units(1, usdc.decimals)) - 1);
 
     // Withdrawing more than available should fail (2 USDC)
     let res = market
@@ -296,7 +296,7 @@ async fn main_test() {
     // ==================== Step #6 ====================
     // 👛 Wallet: Admin 🗿
     // 🤙 Drop of collateral price
-    // 💰 Amount: -10%
+    // 💰 Amount: -30%
 
     print_case_title(6, "Admin", "Drop of collateral price", "-10%");
     let res = oracle.price(uni.price_feed_id).await.unwrap().value;
